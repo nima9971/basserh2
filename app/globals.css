@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Custom Animations */
+@keyframes pattern-drift {
+  from { background-position: 0 0; }
+  to { background-position: 100px 100px; }
+}
+@keyframes cursor-sparkle {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0) rotate(180deg); opacity: 0; }
+}
+
+/* Animation Classes */
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
+.animate-blink { animation: blink 4s infinite; }
+.animate-wave { animation: wave 2s ease-in-out infinite; transform-origin: bottom center; }
+
+/* Main Background Gradient */
+.magical-gradient {
+  background: linear-gradient(135deg, #BAE6FD 0%, #FFF7ED 50%, #DCFCE7 100%);
+  background-attachment: fixed;
+  position: relative;
+  min-height: 100vh;
+}
+
+.magical-gradient::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(#fff 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.2;
+  pointer-events: none;
+  animation: pattern-drift 25s linear infinite;
+  z-index: 0;
+}
+
+.sparkle-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  animation: cursor-sparkle 0.8s ease-out forwards;
+}
+
+/* Glass Dock Styles */
+.magic-dock {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.85);
+  border: 3px solid rgba(255, 255, 255, 0.6);
+}
+
+.dock-item.active .dock-icon {
+  transform: translateY(-5px);
+}
+
+/* Flip Card */
+.perspective-1000 { perspective: 1000px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
+
+.rtl {
+  direction: rtl;
+}
+
+@media (hover: none) {
+  body { cursor: auto; }
+  .magic-cursor-container { display: none; }
+}
+
+/* Animation Utilities (Polyfill for entering elements) */
+.animate-in { animation-duration: 0.5s; animation-fill-mode: both; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+.fade-in { animation-name: fadeIn; }
+.slide-in-from-bottom-4 { animation-name: slideInBottom4; }
+.slide-in-from-bottom-8 { animation-name: slideInBottom8; }
+.slide-in-from-top-4 { animation-name: slideInTop4; }
+.zoom-in { animation-name: zoomIn; }
+.bounce-in { animation-name: bounceIn; animation-duration: 0.7s; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInBottom4 { from { transform: translateY(1rem); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideInBottom8 { from { transform: translateY(2rem); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideInTop4 { from { transform: translateY(-1rem); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes zoomIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes bounceIn { 
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); opacity: 1; }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}

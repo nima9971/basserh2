@@ -1,0 +1,21 @@
+
+version: '3.8'
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: basserh-kids-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./public/uploads:/app/public/uploads
+    networks:
+      - basserh-network
+
+networks:
+  basserh-network:
+    driver: bridge

@@ -1,0 +1,10 @@
+{
+  "name": "Basserh Academy - Magical Garden",
+  "description": "A gamified Islamic educational platform for children featuring quizzes, memory games, daily duas, and courses with full multilingual support (EN, AR, FA).",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
